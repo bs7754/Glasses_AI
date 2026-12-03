@@ -13,8 +13,11 @@ interface GlassesDisplay {
 
     fun isReady(): Boolean
 
-    /** Draw one page of already-wrapped lines. */
-    fun showPage(lines: List<String>, pageIndex: Int, pageCount: Int)
+    /** Draw one page of already-wrapped lines (for displays we control line by line). */
+    fun showPage(lines: List<String>, pageIndex: Int, pageCount: Int) {}
 
-    fun clear()
+    /** Show a whole reply at once (for displays that do their own wrapping). */
+    fun showMessage(text: String) {}
+
+    fun clear() {}
 }

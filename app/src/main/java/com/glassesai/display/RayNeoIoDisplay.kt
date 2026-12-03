@@ -1,17 +1,15 @@
 package com.glassesai.display
 
 /**
- * RayNeo iO adapter: not implemented yet.
+ * Direct RayNeo iO adapter (Bluetooth LE): not implemented yet.
  *
- * RayNeo has not published a developer SDK for the iO. The plan is to capture the Bluetooth
- * traffic between RayNeo's official app and the glasses (Android "Bluetooth HCI snoop log"),
- * work out how text is sent, and implement [showPage] over Bluetooth LE here.
- * Until then this reports itself as not ready and the app uses the phone preview only.
+ * The frame format is decoded (see docs/rayneo-io-protocol.md): AA55 header, protobuf-wrapped
+ * JSON, CRC-16/XMODEM, text on channel 0x13 as {"sid","state","text"}. Still missing: the text
+ * "state" values and whether the glasses accept a second sender without the 0x10 handshake.
+ * Until then replies reach the glasses through [NotificationDisplay].
  */
 class RayNeoIoDisplay : GlassesDisplay {
-    override val name = "RayNeo iO"
-    override fun status() = "not connected yet (adapter still being built)"
+    override val name = "RayNeo iO (direct Bluetooth)"
+    override fun status() = "not built yet; using notifications instead"
     override fun isReady() = false
-    override fun showPage(lines: List<String>, pageIndex: Int, pageCount: Int) { /* TODO: BLE */ }
-    override fun clear() { /* TODO: BLE */ }
 }

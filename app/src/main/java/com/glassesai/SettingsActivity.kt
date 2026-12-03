@@ -5,6 +5,7 @@ import android.graphics.Color
 import android.os.Bundle
 import android.text.InputType
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.RadioButton
@@ -49,6 +50,12 @@ class SettingsActivity : Activity() {
         effort.check(effortIds[prefs.effort] ?: effortIds.getValue("low"))
         col.addView(effort)
 
+        val toGlasses = CheckBox(this).apply {
+            text = "Send replies to glasses (as notifications RayNeo's app forwards)"
+            setTextColor(Color.WHITE); isChecked = prefs.sendToGlasses
+        }
+        col.addView(toGlasses)
+
         label("Display: characters per line")
         val cols = field(prefs.hudCols.toString(), InputType.TYPE_CLASS_NUMBER)
         label("Display: lines per screen")
@@ -73,6 +80,7 @@ class SettingsActivity : Activity() {
                 prefs.hudRows = rows.text.toString().toIntOrNull() ?: prefs.hudRows
                 prefs.pageSeconds = secs.text.toString().toIntOrNull() ?: prefs.pageSeconds
                 prefs.systemPrompt = sys.text.toString()
+                prefs.sendToGlasses = toGlasses.isChecked
                 Toast.makeText(this@SettingsActivity, "Saved", Toast.LENGTH_SHORT).show()
                 finish()
             }

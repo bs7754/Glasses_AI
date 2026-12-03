@@ -38,6 +38,11 @@ class Prefs(context: Context) {
         get() = sp.getInt("page_seconds", 4)
         set(v) = sp.edit().putInt("page_seconds", v.coerceIn(0, 30)).apply()
 
+    /** Post each reply as a notification so the glasses' companion app shows it. */
+    var sendToGlasses: Boolean
+        get() = sp.getBoolean("send_to_glasses", true)
+        set(v) = sp.edit().putBoolean("send_to_glasses", v).apply()
+
     companion object {
         const val DEFAULT_MODEL = "claude-opus-5-5"
         const val DEFAULT_SYSTEM_PROMPT =

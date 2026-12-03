@@ -21,6 +21,7 @@ import com.glassesai.brain.ClaudeBrain
 import com.glassesai.display.GlassesDisplay
 import com.glassesai.display.HudFormatter
 import com.glassesai.display.HudView
+import com.glassesai.display.NotificationDisplay
 import com.glassesai.display.PhonePreviewDisplay
 import com.glassesai.display.RayNeoIoDisplay
 import com.glassesai.voice.SpeechInput
@@ -50,7 +51,11 @@ class MainActivity : Activity() {
         prefs = Prefs(this)
         brain = ClaudeBrain(prefs)
         buildUi()
-        displays = listOf(PhonePreviewDisplay(hud), RayNeoIoDisplay())
+        displays = listOf(
+            PhonePreviewDisplay(hud),
+            NotificationDisplay(this) { prefs.sendToGlasses },
+            RayNeoIoDisplay(),
+        )
         speech = SpeechInput(
             this,
             onPartial = { heardText.text = "You: $it…" },
@@ -58,6 +63,9 @@ class MainActivity : Activity() {
             onError = { msg -> setTalking(false); render(msg) },
         )
         render(if (prefs.apiKey.isBlank()) "Open Settings and add your API key." else "Tap to talk.")
+        if (android.os.Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), REQ_NOTIFY)
     }
 
     override fun onResume() {
@@ -92,6 +100,7 @@ class MainActivity : Activity() {
         super.onRequestPermissionsResult(code, perms, results)
         if (code == REQ_MIC && results.firstOrNull() == PackageManager.PERMISSION_GRANTED) onTalkPressed()
         else if (code == REQ_MIC) render("Microphone permission is needed to talk.")
+        refreshStatus()
     }
 
     private fun handleQuestion(question: String) {
@@ -104,6 +113,7 @@ class MainActivity : Activity() {
             ui.post {
                 busy = false
                 render(answer)
+                for (d in displays) if (d.isReady()) d.showMessage(answer)
             }
         }
     }
@@ -235,5 +245,6 @@ class MainActivity : Activity() {
 
     companion object {
         private const val REQ_MIC = 1
+        private const val REQ_NOTIFY = 2
     }
 }

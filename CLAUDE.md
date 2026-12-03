@@ -11,4 +11,6 @@ explain steps plainly and deliver builds as an install link, not build instructi
   without telling the owner (they'd have to uninstall first).
 - Claude calls: `brain/ClaudeBrain.kt`, Anthropic Java SDK, server-side refusal fallbacks enabled.
 - New glasses = new `display/GlassesDisplay` implementation; keep the rest device-agnostic.
-- RayNeo iO adapter is a stub until the BLE protocol is known; don't fake a connection.
+- Glasses output today: `NotificationDisplay` (RayNeo app forwards notifications). Direct BLE
+  (`RayNeoIoDisplay`) is a stub; protocol notes in `docs/rayneo-io-protocol.md`, log decoder in
+  `tools/rayneo_frames.py` (never commit btsnoop logs: they contain personal data).
