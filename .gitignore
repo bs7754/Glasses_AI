@@ -10,3 +10,4 @@ dist/
 *.log
 btsnoop_hci*
 bugreport*
+__pycache__/
